@@ -1,0 +1,21 @@
+# pip install discord.py openai
+import os
+import discord
+from discord.ext import commands
+
+BOT_TOKEN = os.getenv("DISCORD_BOT_TOKEN")  # по-добре като env var
+
+intents = discord.Intents.default()
+intents.message_content = True  # ако ще ползваш префикс команди
+
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f"Bot онлайн: {bot.user}")
+
+@bot.command()
+async def ping(ctx):
+    await ctx.send("Pong!")
+
+bot.run(BOT_TOKEN)
